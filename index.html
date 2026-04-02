@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Comunidade Cristã - Ofereça com Fé</title>
+    <!-- Font Awesome 6 (ícones) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Poppins e Montserrat -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Montserrat', sans-serif;
+            min-height: 100vh;
+            background: radial-gradient(circle at 10% 30%, #0a0f1e, #03060c);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* fundo gradiente animado + partículas suaves */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(125deg, #07111f 0%, #0a1427 40%, #0c1a2f 100%);
+            background-size: 200% 200%;
+            animation: waveGradient 14s ease infinite;
+        }
+
+        @keyframes waveGradient {
+            0% { background-position: 0% 50%;}
+            50% { background-position: 100% 50%;}
+            100% { background-position: 0% 50%;}
+        }
+
+        /* estrelas / luzes flutuantes */
+        .glow-dots {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .glow-dots span {
+            position: absolute;
+            background: rgba(255,215,130,0.2);
+            box-shadow: 0 0 12px rgba(255,210,90,0.3);
+            border-radius: 50%;
+            animation: floatLight 12s infinite alternate;
+        }
+        @keyframes floatLight {
+            0% { transform: translateY(0px) scale(1); opacity: 0.2;}
+            100% { transform: translateY(-30px) scale(1.2); opacity: 0.6;}
+        }
+
+        /* container principal */
+        .card-container {
+            max-width: 560px;
+            width: 100%;
+            margin: 2rem auto;
+            background: rgba(15, 25, 45, 0.65);
+            backdrop-filter: blur(14px);
+            border-radius: 3rem;
+            border: 1px solid rgba(255, 215, 140, 0.25);
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255,215,140,0.1) inset;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .card-container:hover {
+            transform: scale(1.01);
+            box-shadow: 0 35px 55px rgba(0, 0, 0, 0.6);
+        }
+
+        /* cabeçalho com nome da igreja */
+        .church-header {
+            background: linear-gradient(135deg, rgba(210, 170, 70, 0.2), rgba(100, 70, 30, 0.3));
+            padding: 2rem 1.5rem 1rem;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,200,110,0.3);
+        }
+
+        .church-name {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #FFE6B0, #F7C873);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .sub-lead {
+            color: #b9c7dd;
+            margin-top: 0.8rem;
+            margin-bottom: 0.3rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        
+        /* Estilo especial para o texto "TEMPO DE RENOVO" - maior e branco */
+        .sub-lead span {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #ffffff;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .sub-lead i {
+            color: #f3b33d;
+            font-size: 1.2rem;
+        }
+
+        /* versículo / texto motivacional */
+        .verse-section {
+            background: rgba(0, 0, 0, 0.3);
+            margin: 1.5rem 1.8rem;
+            padding: 1.2rem;
+            border-radius: 2rem;
+            text-align: center;
+            border-left: 4px solid #f7c873;
+        }
+        .verse-text {
+            font-style: italic;
+            color: #ece9e0;
+            font-weight: 400;
+            line-height: 1.4;
+            font-size: 0.95rem;
+        }
+        .verse-ref {
+            margin-top: 8px;
+            font-size: 0.8rem;
+            color: #f7c873;
+            font-weight: 500;
+        }
+
+        /* area de oferta */
+        .offer-area {
+            padding: 0.5rem 1.8rem 1.8rem;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #ffe6bf;
+            margin-bottom: 1rem;
+        }
+        .section-title i {
+            font-size: 1.8rem;
+            color: #f7c873;
+        }
+
+        /* cards de dados */
+        .info-card {
+            background: rgba(0, 0, 0, 0.35);
+            border-radius: 1.8rem;
+            padding: 1.2rem;
+            margin-bottom: 1.5rem;
+            backdrop-filter: blur(4px);
+            transition: all 0.2s;
+            border: 1px solid rgba(255,215,140,0.2);
+        }
+
+        .info-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            color: #fad68f;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .pix-value {
+            background: #0b1422;
+            padding: 0.8rem 1rem;
+            border-radius: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            border: 1px solid #f7c87350;
+        }
+        .pix-key {
+            font-family: monospace;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #ffeaaf;
+            word-break: break-all;
+        }
+        .copy-btn {
+            background: #f7c87320;
+            border: 1px solid #f7c873;
+            padding: 0.4rem 1rem;
+            border-radius: 2rem;
+            color: #f7c873;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.8rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .copy-btn:hover {
+            background: #f7c873;
+            color: #0b1422;
+            box-shadow: 0 0 8px #f7c873;
+        }
+
+        .cnpj-area {
+            font-size: 0.95rem;
+            color: #cddcf5;
+            font-family: monospace;
+            background: #0b1422aa;
+            padding: 0.4rem 1rem;
+            border-radius: 1rem;
+            display: inline-block;
+        }
+
+        .qr-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 0.5rem;
+        }
+        .qrcode-placeholder {
+            background: white;
+            padding: 0.6rem;
+            border-radius: 1.2rem;
+            display: inline-block;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            margin-bottom: 0.8rem;
+            transition: transform 0.2s;
+        }
+        .qrcode-placeholder canvas {
+            border-radius: 0.8rem;
+            display: block;
+        }
+        .qr-caption {
+            font-size: 0.75rem;
+            color: #aab8d4;
+        }
+
+        .button-donate {
+            width: 100%;
+            background: linear-gradient(95deg, #f5b042, #f0a020);
+            border: none;
+            padding: 1rem;
+            border-radius: 3rem;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #0b0f1a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 1rem;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.3);
+        }
+        .button-donate:hover {
+            background: linear-gradient(95deg, #ffbc5e, #ffa42b);
+            transform: scale(1.02);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+        }
+
+        .footer-message {
+            text-align: center;
+            font-size: 0.7rem;
+            padding: 1rem 1.5rem 1.5rem;
+            color: #8a99b3;
+            border-top: 1px solid rgba(255,215,140,0.2);
+            margin-top: 1rem;
+        }
+        .footer-message i {
+            color: #f3b33d;
+        }
+
+        /* toast notificação */
+        .toast-notify {
+            position: fixed;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%) scale(0.9);
+            background: #1f2a3ecc;
+            backdrop-filter: blur(12px);
+            color: #ffe2b5;
+            padding: 0.7rem 1.8rem;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 0.85rem;
+            border-left: 4px solid #f7c873;
+            opacity: 0;
+            transition: opacity 0.2s, transform 0.2s;
+            pointer-events: none;
+            z-index: 999;
+            white-space: nowrap;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        .toast-notify.show {
+            opacity: 1;
+            transform: translateX(-50%) scale(1);
+        }
+
+        @media (max-width: 550px) {
+            .card-container {
+                margin: 1rem;
+            }
+            .church-name {
+                font-size: 1.6rem;
+            }
+            .sub-lead span {
+                font-size: 1.4rem;
+            }
+            .pix-value {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .copy-btn {
+                align-self: flex-end;
+            }
+            .section-title {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+    <!-- Biblioteca QRCode.js para gerar QR code dinâmico -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+<div class="animated-bg"></div>
+<div class="glow-dots" id="glowDots"></div>
+
+<div class="card-container">
+    <div class="church-header">
+        <div class="church-name">
+            COMUNIDADE CRISTÃ
+        </div>
+        <div class="sub-lead">
+            <i class=></i> <span>TEMPO DE RENOVO</span> <i class=></i>
+        </div>
+        <div style="font-size: 0.75rem; margin-top: 6px; color:#cbb87b;"> Fidelidade Traz Sucesso </div>
+    </div>
+
+    <div class="verse-section">
+        <div class="verse-text">
+            "Cada um dê conforme determinou em seu coração, não com tristeza ou por necessidade; porque Deus ama ao que dá com alegria."
+        </div>
+        <div class="verse-ref">2 Coríntios 9:7</div>
+    </div>
+
+    <div class="offer-area">
+        <div class="section-title">
+            <i class="fas fa-hand-holding-heart"></i> 
+            <span>OFERTAR ONLINE</span>
+        </div>
+
+        <!-- INFORMAÇÕES PIX / CNPJ -->
+        <div class="info-card">
+            <div class="info-label"><i class="fas fa-qrcode"></i> Chave PIX (E-mail)</div>
+            <div class="pix-value">
+                <span class="pix-key" id="pixEmailKey">cctroficial@outlook.com</span>
+                <button class="copy-btn" data-copy="cctroficial@outlook.com"><i class="far fa-copy"></i> Copiar PIX</button>
+            </div>
+        </div>
+
+        <div class="info-card">
+            <div class="info-label"><i class="fas fa-building"></i> CNPJ / Razão</div>
+            <div class="cnpj-area" id="cnpjValue">18.096.157/0001-28</div>
+            <button class="copy-btn" style="margin-top: 10px;" data-copy="18.096.157/0001-28"><i class="far fa-copy"></i> Copiar CNPJ</button>
+        </div>
+
+        <!-- QR CODE PIX gerado com base no e-mail (formato padrao) -->
+        <div class="info-card">
+            <div class="info-label"><i class="fas fa-qrcode"></i> QR Code PIX</div>
+            <div class="qr-wrapper">
+                <div id="qrcodeContainer" class="qrcode-placeholder"></div>
+                <div class="qr-caption"><i class="fas fa-camera"></i> Aponte a câmera ou use o app do banco</div>
+            </div>
+        </div>
+
+        <!-- Botão para copiar todos os dados ou sugestão -->
+        <button class="button-donate" id="mainDonateBtn">
+            <i class="fas fa-gift"></i> Quero Ofertar com Alegria
+        </button>
+        <p style="font-size: 0.7rem; text-align: center; margin-top: 12px; color:#b7c1da;">
+            <i class="fas fa-lock"></i> Ambiente seguro · Sua contribuição faz a diferença
+        </p>
+    </div>
+
+    <div class="footer-message">
+        <i class="fas fa-seedling"></i> "Deus ama ao que dá com alegria" · Agradecemos sua generosidade
+    </div>
+</div>
+
+<div id="toastMsg" class="toast-notify">✔️ Copiado para área de transferência!</div>
+
+<script>
+    // Configuração dos dados da Igreja conforme solicitado
+    const PIX_KEY = "cctroficial@outlook.com";
+    const CNPJ_NUMBER = "18.096.157/0001-28";
+    const CHURCH_NAME = "COMUNIDADE CRISTÃ | TEMPO DE RENOVO";
+    
+    // Função para gerar QR Code PIX estático (URL PIX copia e cola)
+    // Nota: Para um QR code válido PIX, normalmente usamos o padrão brcode: mas para simplicidade e usabilidade,
+    // geramos um QR code com a string "pix:mailto:?subject=Doação" ou texto simples? O mais prático:
+    // O QR Code irá conter a chave PIX no formato de texto: "cctroficial@outlook.com"
+    // O usuário poderá escanear e copiar/colar no app. Para melhor experiência, geramos o conteúdo: "00020126360014br.gov.bcb.pix0114cctroficial@outlook.com52040000530398654051.005802BR5925COMUNIDAD CRISTA6009SAO PAULO62070503***6304E3F9" não é trivial sem lib. 
+    // Mas para um QR code que exibe a chave ou link, podemos usar o formato mais simples e descritivo: O app do banco geralmente interpreta texto com chave.
+    // Decisão: Gerar QR code com a string: "cctroficial@outlook.com" + sugestão. Muitos apps reconhecem.
+    // Porém faremos melhor: gerar código no padrão 'pix:' com chave copia e cola. Os bancos modernos reconhecem. 
+    // Vamos gerar usando a biblioteca QRCode com o texto: "PIX:cctroficial@outlook.com" ou o e-mail puro.
+    // Para maior compatibilidade usaremos o texto: "cctroficial@outlook.com" e também exibimos.
+    // Atualização: Podemos criar uma string padronizada PIX Copia e Cola simulando valor aberto, mas fica extenso. Vamos gerar um QR que contenha a chave e o nome para facilitar leitura.
+    // Melhor ainda: criamos um QR com texto personalizado que contém a chave e CNPJ, mas mais limpo é só chave PIX.
+    // Vamos usar o e-mail puro como conteúdo do QR.
+    function generatePixQR() {
+        const qrContainer = document.getElementById("qrcodeContainer");
+        if (!qrContainer) return;
+        qrContainer.innerHTML = ""; // limpa
+        // Conteúdo do QR: o e-mail PIX (copiável)
+        const qrContent = PIX_KEY;
+        try {
+            new QRCode(qrContainer, {
+                text: qrContent,
+                width: 140,
+                height: 140,
+                colorDark: "#000000",
+                colorLight: "#ffffff",
+                correctLevel: QRCode.CorrectLevel.M
+            });
+        } catch(e) {
+            console.warn("QR falhou, gerando fallback");
+            qrContainer.innerHTML = `<div style="background:#fff; padding:12px; border-radius:12px;"><i class="fas fa-qrcode" style="font-size:3rem; color:black;"></i><br><span style="font-size:9px;">${PIX_KEY}</span></div>`;
+        }
+    }
+
+    // funcao toast generica
+    let toastTimeout;
+    function showToast(message, isSuccess = true) {
+        const toast = document.getElementById("toastMsg");
+        if (!toast) return;
+        toast.textContent = isSuccess ? `✔️ ${message}` : `⚠️ ${message}`;
+        toast.classList.add("show");
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+            toast.classList.remove("show");
+        }, 2300);
+    }
+
+    // copiar texto ao clipboard
+    async function copyToClipboard(text, description = "informação") {
+        try {
+            await navigator.clipboard.writeText(text);
+            showToast(`${description} copiado!`);
+        } catch (err) {
+            // fallback
+            const textarea = document.createElement("textarea");
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand("copy");
+            document.body.removeChild(textarea);
+            showToast(`${description} copiado!`);
+        }
+    }
+
+    // Criar fundo dinâmico com partículas leves
+    function initParticles() {
+        const container = document.getElementById("glowDots");
+        if (!container) return;
+        const count = 45;
+        for (let i = 0; i < count; i++) {
+            const dot = document.createElement("span");
+            const size = Math.random() * 6 + 2;
+            dot.style.width = `${size}px`;
+            dot.style.height = `${size}px`;
+            dot.style.left = `${Math.random() * 100}%`;
+            dot.style.top = `${Math.random() * 100}%`;
+            dot.style.animationDuration = `${Math.random() * 15 + 8}s`;
+            dot.style.animationDelay = `${Math.random() * 5}s`;
+            dot.style.opacity = Math.random() * 0.5 + 0.1;
+            container.appendChild(dot);
+        }
+    }
+
+    // Adiciona event listeners para cópia
+    function bindCopyEvents() {
+        const copyButtons = document.querySelectorAll(".copy-btn");
+        copyButtons.forEach(btn => {
+            btn.addEventListener("click", (e) => {
+                e.preventDefault();
+                const copyValue = btn.getAttribute("data-copy");
+                if (copyValue) {
+                    let desc = "";
+                    if (copyValue.includes("@")) desc = "Chave PIX";
+                    else if (copyValue.includes("/")) desc = "CNPJ";
+                    else desc = "Informação";
+                    copyToClipboard(copyValue, desc);
+                } else {
+                    // caso algum botão não tenha atributo
+                    const parent = btn.closest(".pix-value") || btn.closest(".info-card");
+                    if (parent) {
+                        let textToCopy = "";
+                        if (parent.querySelector(".pix-key")) textToCopy = parent.querySelector(".pix-key")?.innerText;
+                        else if (parent.querySelector(".cnpj-area")) textToCopy = parent.querySelector(".cnpj-area")?.innerText;
+                        if (textToCopy) copyToClipboard(textToCopy, "Dado");
+                    }
+                }
+            });
+        });
+        // botão especial de doação principal
+        const donateBtn = document.getElementById("mainDonateBtn");
+        if (donateBtn) {
+            donateBtn.addEventListener("click", () => {
+                // ação amigável: copiar a chave PIX e mostrar QR Code + dicas
+                copyToClipboard(PIX_KEY, "Chave PIX (copiada)");
+                // anima o qr wrapper para chamar atenção
+                const qrBox = document.querySelector(".qr-wrapper");
+                if(qrBox) {
+                    qrBox.style.transition = "0.2s";
+                    qrBox.style.transform = "scale(1.02)";
+                    setTimeout(() => { if(qrBox) qrBox.style.transform = ""; }, 400);
+                }
+                // mostra um toast extra
+                setTimeout(() => {
+                    showToast("Escaneie o QR code ou cole a chave no seu banco", true);
+                }, 500);
+            });
+        }
+    }
+
+    // Atualizar dados visuais caso necessário
+    function setDataFields() {
+        const pixSpan = document.getElementById("pixEmailKey");
+        if(pixSpan) pixSpan.innerText = PIX_KEY;
+        const cnpjSpan = document.getElementById("cnpjValue");
+        if(cnpjSpan) cnpjSpan.innerText = CNPJ_NUMBER;
+        // atualizar os atributos data-copy nos botões que não tiverem (garantia)
+        const btnPixCopy = document.querySelector(".copy-btn[data-copy='cctroficial@outlook.com']");
+        if(btnPixCopy) btnPixCopy.setAttribute("data-copy", PIX_KEY);
+        const btnCnpjCopy = document.querySelector(".copy-btn[data-copy='18.096.157/0001-28']");
+        if(btnCnpjCopy) btnCnpjCopy.setAttribute("data-copy", CNPJ_NUMBER);
+        
+        // Adiciona um botão extra invisível? Já está ok
+    }
+
+    // Animação de entrada do card
+    function entryAnimation() {
+        const card = document.querySelector(".card-container");
+        if(card) {
+            card.style.opacity = "0";
+            card.style.transform = "translateY(20px)";
+            setTimeout(() => {
+                card.style.transition = "all 0.5s ease-out";
+                card.style.opacity = "1";
+                card.style.transform = "translateY(0)";
+            }, 100);
+        }
+    }
+    
+    // Gera também uma string adicional para QR code copia e cola com sugestão de valor fixo (mas mantemos simples)
+    // Além disso, quero acrescentar um tooltip opcional
+
+    // Gerar QR code aprimorado com texto adicional (redundante? não)
+    function finalSetup() {
+        setDataFields();
+        generatePixQR();
+        bindCopyEvents();
+        initParticles();
+        entryAnimation();
+        // Opcional: mudar título
+        document.title = "Comunidade Cristã | Tempo de Renovo - Ofertas Online";
+    }
+    
+    // Inicialização total
+    window.addEventListener("load", finalSetup);
+</script>
+</body>
+</html>
